@@ -1,0 +1,6 @@
+{
+  "name": "THORIYA VOYAGES — عمرة شعبان",
+  "description": "تجربة رقمية فاخرة لحجز رحلة العمرة مع وكالة ثريا ترافل فرع تيارت — رحلتان 29 ديسمبر 2026 و10 جانفي 2027 مع إمكانية التقسيط دون تغيير في السعر.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,451 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif-ar: "Amiri", "Traditional Arabic", Georgia, serif;
+  --font-sans-ar: "Cairo", system-ui, -apple-system, sans-serif;
+
+  --color-burgundy-950: #2a0305;
+  --color-burgundy-900: #43060a;
+  --color-burgundy-800: #5c090d;
+  --color-burgundy-700: #760c11;
+  --color-burgundy-600: #8f1419;
+  --color-gold-300: #e7cfa0;
+  --color-gold-400: #d4b062;
+  --color-gold-500: #b98f3a;
+  --color-gold-600: #946d23;
+  --color-ivory-50: #fdfbf8;
+  --color-ivory-100: #faf6f0;
+  --color-ivory-200: #f2ebe0;
+  --color-ivory-300: #e5d9c6;
+  --color-ink-900: #211111;
+  --color-ink-700: #4a3535;
+  --color-ink-500: #735c5c;
+}
+
+@layer base {
+  html {
+    /* Native momentum scroll — keeps GSAP ScrollTrigger instant without fighting browser smooth-scroll */
+    scroll-behavior: auto;
+    font-family: var(--font-sans-ar);
+    background-color: #1d0204;
+    color: #211111;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: clip;
+    font-feature-settings: "tnum" 0;
+  }
+}
+
+.font-display {
+  font-family: var(--font-serif-ar);
+}
+
+.font-ui {
+  font-family: var(--font-sans-ar);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp static text shadow (zero SVG filter / GPU blur overhead) */
+.text-shadow-hero {
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.72), 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.text-shadow-gold {
+  text-shadow: 0 3px 16px rgba(212, 176, 98, 0.28);
+}
+
+/* Perspective helpers for true 3D cards & transitions */
+.perspective-1000 {
+  perspective: 1100px;
+}
+
+.perspective-1200 {
+  perspective: 1250px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Auto pause off-screen CSS ambient loops (0% GPU cost when scrolled past!) */
+.anim-paused,
+.anim-paused * {
+  animation-play-state: paused !important;
+}
+
+/* Rich Islamic geometric lattice overlay for deep burgundy surfaces */
+.islamic-lattice {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(212, 176, 98, 0.13) 0%, transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(212, 176, 98, 0.1) 0%, transparent 45%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(212, 176, 98, 0.05) 0px,
+      rgba(212, 176, 98, 0.05) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(212, 176, 98, 0.05) 0px,
+      rgba(212, 176, 98, 0.05) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+}
+
+/* Animated liquid metallic gold headline text */
+@keyframes shimmerText {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.text-gold-liquid {
+  background: linear-gradient(
+    110deg,
+    #d4b062 0%,
+    #fff3cf 30%,
+    #d4b062 50%,
+    #946d23 72%,
+    #f3dfb4 90%,
+    #d4b062 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerText 7.5s ease-in-out infinite;
+}
+
+/* Flowing golden hairline divider */
+.gold-hairline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 176, 98, 0.85) 50%,
+    transparent 100%
+  );
+}
+
+/* GPU-only luxury light-sweep sheen for primary buttons */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    115deg,
+    transparent 18%,
+    rgba(255, 255, 255, 0.42) 48%,
+    rgba(255, 243, 210, 0.2) 58%,
+    transparent 76%
+  );
+  transform: translate3d(130%, 0, 0) skewX(-18deg);
+  transition: transform 0.56s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-sheen:hover::after,
+.btn-sheen:focus-visible::after {
+  transform: translate3d(-130%, 0, 0) skewX(-18deg);
+}
+
+/* Auto periodic glint sweep for hero cards & boarding pass */
+@keyframes autoGlint {
+  0%,
+  58% {
+    transform: translate3d(140%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+  68% {
+    opacity: 0.7;
+  }
+  92% {
+    transform: translate3d(-150%, 0, 0) skewX(-20deg);
+    opacity: 0.15;
+  }
+  100% {
+    transform: translate3d(-150%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+.card-glint {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-glint::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 243, 206, 0.22) 50%,
+    transparent 70%
+  );
+  animation: autoGlint 5.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+/* Rotating luminous golden border beam for selected cards */
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes rotateBeam {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+.gold-border-beam {
+  position: relative;
+  border: 1.5px solid transparent;
+  background-clip: padding-box;
+}
+
+.gold-border-beam::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    rgba(212, 176, 98, 0.15) 0deg,
+    rgba(255, 241, 204, 1) 70deg,
+    rgba(185, 143, 58, 0.35) 160deg,
+    rgba(212, 176, 98, 0.12) 240deg,
+    rgba(255, 241, 204, 1) 320deg,
+    rgba(212, 176, 98, 0.15) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: rotateBeam 4.4s linear infinite;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Pure transform+opacity rising golden dust embers (ZERO box-shadow blur!) */
+@keyframes dustRise {
+  0% {
+    transform: translate3d(0, 12vh, 0) scale(0.75);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.92;
+  }
+  78% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(-22px, -98vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.animate-dust {
+  animation: dustRise linear infinite;
+}
+
+/* GPU-only sweeping diagonal volumetric light shaft */
+@keyframes raySweep {
+  0% {
+    transform: translate3d(65%, -8%, 0) rotate(22deg);
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.3;
+  }
+  58% {
+    opacity: 0.2;
+  }
+  100% {
+    transform: translate3d(-95%, 8%, 0) rotate(22deg);
+    opacity: 0;
+  }
+}
+
+.animate-ray-sweep {
+  animation: raySweep 8.5s ease-in-out infinite;
+}
+
+/* Continuous celestial astrolabe ring rotation */
+@keyframes astrolabeSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-astrolabe {
+  animation: astrolabeSpin 40s linear infinite;
+}
+
+/* Gentle levitation for sacred medallions & badges */
+@keyframes levitate {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.animate-levitate {
+  animation: levitate 5s ease-in-out infinite;
+}
+
+/* Infinite smooth GPU horizontal editorial ticker */
+@keyframes marqueeRTL {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(50%, 0, 0);
+  }
+}
+
+.animate-marquee-rtl {
+  display: flex;
+  width: max-content;
+  animation: marqueeRTL 22s linear infinite;
+}
+
+/* Soft pulsing radial glow (uses transform + opacity ONLY — no filter blur!) */
+@keyframes pulseAura {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.16);
+    opacity: 0.9;
+  }
+}
+
+.animate-pulse-aura {
+  animation: pulseAura 4.2s ease-in-out infinite;
+}
+
+/* Interactive pointer spotlight (desktop hover only — zero touch waste) */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      340px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(231, 207, 160, 0.22),
+      transparent 60%
+    );
+    opacity: 0;
+    transition: opacity 0.22s ease;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Delicate vertical scroll guide pulse */
+@keyframes scrollLine {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
+  75% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+    opacity: 0.9;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0;
+  }
+}
+
+.animate-scroll-line {
+  animation: scrollLine 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* Custom scrollbar matching agency palette */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1d0204;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #e7cfa0, #760c11);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-dust,
+  .animate-ray-sweep,
+  .animate-astrolabe,
+  .animate-levitate,
+  .animate-marquee-rtl,
+  .animate-pulse-aura,
+  .animate-scroll-line,
+  .text-gold-liquid,
+  .card-glint::before,
+  .gold-border-beam::after {
+    animation: none !important;
+  }
+
+  .btn-sheen::after {
+    display: none;
+  }
+}
